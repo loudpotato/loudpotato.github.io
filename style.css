@@ -38,9 +38,15 @@ td:first-child { width: 46%; }
   tr { padding: 14px 16px 6px; margin-bottom: 12px; background: var(--blush); border-radius: 14px; }
 }
 
-.home { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--shout); }
+.home { position: relative; z-index: 0; overflow: hidden; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--shout); }
+/* Лучи с заставки игры (Docs/Brand/Examples/splash.svg): 14 штук, центр — за картошкой логотипа. Сотые градуса сглаживают края */
+.home .logo { position: relative; width: min(100%, 720px); }
+.home .logo::before {
+  content: ""; position: absolute; z-index: -1; left: 19%; top: 54.5%; width: 300vmax; height: 300vmax; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 18.59deg, var(--shout) 0, var(--ray) .06deg 12.857deg, var(--shout) 12.917deg 25.714deg);
+}
 .home main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; max-width: 900px; }
-.home main img { width: min(100%, 720px); height: auto; }
+.home .logo img { display: block; width: 100%; height: auto; }
 .home h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .home .big { font-size: clamp(24px, 4.4vw, 36px); line-height: 1.2; margin: 32px 0 8px; text-wrap: balance; }
 .home a { color: var(--ink); }
